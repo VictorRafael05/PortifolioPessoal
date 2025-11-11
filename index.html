@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Victor Rafael Lima Brasil — Portfólio</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="description" content="Portfólio pessoal de Victor Rafael Lima Brasil — currículo online" />
+</head>
+<body class="light">
+  <!-- Cabeçalho / menu fixo -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#sobre">Victor Rafael</a>
+
+      <!-- botão menu mobile -->
+      <button id="btn-hamburger" class="hamburger" aria-label="Abrir menu">
+        ☰
+      </button>
+
+      <nav id="main-nav" class="nav">
+        <ul>
+          <li><a href="#sobre">Sobre mim</a></li>
+          <li><a href="#formacao">Formação</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
+      <!-- controle de tema -->
+      <button id="theme-toggle" class="theme-toggle" aria-label="Mudar tema">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sobre -->
+    <section id="sobre" class="section container">
+      <h1>Sobre mim</h1>
+      <p>
+        Olá — eu sou <strong>Victor Rafael Lima Brasil</strong>. Atualmente cursando Análise e Desenvolvimento de Sistemas e certificado em inglês, com experiência em Python e bancos de dados MySQL, incluindo criação de tabelas, consultas complexas e manipulação de dados.
+Tenho interesse em projetos práticos e avulsos, como automações em Python, ETL e data pipelines, e conhecimentos em marketing digital, incluindo criação de conteúdo e campanhas de tráfego pago.
+Busco oportunidades para aplicar minhas habilidades em desenvolvimento, análise de dados e automações, contribuindo para soluções eficientes no mundo real.
+      </p>
+      <p>
+        Hobbies: música, Magic the Gathering, programação, assistir séries e filmes etc.
+      </p>
+    </section>
+
+    <!-- Formação -->
+    <section id="formacao" class="section alt container">
+      <h2>Formação</h2>
+      <ul class="lista-formacao">
+        <li><strong>Curso em andamento:</strong> Análise e Desenvolvimento de Sistemas — Uninter</li>
+        <li><strong>Idiomas:</strong> Inglês (Avançado), Espanhol (Básico)</li>
+        <li><strong>Outros cursos:</strong> Python — Udemy, MySQL — Udemy </li>
+      </ul>
+    </section>
+
+    <!-- Portfólio -->
+    <section id="portfolio" class="section container">
+      <h2>Portfólio</h2>
+      <p>Exemplos de trabalhos realizados — No momento apenas um.</p>
+
+      <div class="grid-works">
+        <!-- Exemplo de item -->
+        <article class="work">
+          <h3>Projeto 1 — Portifolio no GitHub</h3>
+          <p>Realização do trabalho prático para a matéria de Ferramentas de Desenvolvimento Web.</p>
+          <p><a href="https://github.com/VictorRafael05/PortifolioPessoal" target="_blank" rel="noopener">Código no GitHub</a></p>
+        </article>
+
+        <!-- Adicione mais projetos seguindo o mesmo padrão -->
+      </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section alt container">
+      <h2>Contato</h2>
+      <p>Preencha o formulário abaixo para enviar uma mensagem.</p>
+
+      <form id="contactForm" novalidate>
+        <!-- Comentário: 'novalidate' evita a validação nativa do navegador para usarmos JS -->
+        <div class="form-row">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Seu nome" required />
+          <small class="error" id="error-nome" aria-live="polite"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" placeholder="usuario@dominio.com" required />
+          <small class="error" id="error-email" aria-live="polite"></small>
+        </div>
+
+        <div class="form-row">
+          <label for="mensagem">Mensagem</label>
+          <textarea id="mensagem" name="mensagem" rows="6" placeholder="Escreva sua mensagem" required></textarea>
+          <small class="error" id="error-mensagem" aria-live="polite"></small>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="btn-enviar">Enviar mensagem</button>
+          <button type="button" id="btn-reset" class="secondary">Limpar</button>
+        </div>
+      </form>
+
+      <!-- Modal de confirmação (oculto por padrão) -->
+      <div id="modal-success" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="modal-content">
+          <h3 id="modal-title">Mensagem enviada com sucesso!</h3>
+          <p>Obrigado por entrar em contato.</p>
+          <button id="close-modal">Fechar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="ano"></span> Victor Rafael Lima Brasil — Portfólio.</p>
+      <p><a href="#sobre">Voltar ao topo</a></p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

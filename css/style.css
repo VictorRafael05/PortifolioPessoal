@@ -1,0 +1,91 @@
+
+/* Reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+
+/* Variáveis de tema (podem ser trocadas via JS alternando classe .dark) */
+:root{
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --accent: #2563eb;
+  --card: #f8fafc;
+  --header-h: 64px;
+}
+
+/* Tema escuro */
+body.dark {
+  --bg: #0b1220;
+  --text: #e6eef8;
+  --muted: #9aa6b2;
+  --accent: #60a5fa;
+  --card: #071022;
+}
+
+/* Tipografia e containers */
+body { background: var(--bg); color: var(--text); line-height: 1.5; }
+.container { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
+
+/* Cabeçalho fixo */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.9), rgba(255,255,255,0.7));
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  height: var(--header-h);
+  display: flex; align-items: center;
+}
+body.dark .site-header { background: rgba(5,10,18,0.6); border-bottom: 1px solid rgba(255,255,255,0.03); }
+
+.header-inner { display:flex; gap:1rem; align-items:center; justify-content:space-between; width:100%; }
+
+/* Marca */
+.brand { font-weight:700; text-decoration:none; color:var(--text); font-size:1.1rem; }
+
+/* Nav */
+.nav ul { list-style:none; display:flex; gap:1rem; align-items:center; }
+.nav a { text-decoration:none; color:var(--text); padding:0.5rem 0.6rem; border-radius:6px; }
+.nav a:hover, .nav a:focus { background: rgba(0,0,0,0.04); color:var(--accent); outline: none; }
+
+/* Botões */
+.hamburger { display:none; font-size:1.2rem; background:none; border:0; cursor:pointer; }
+.theme-toggle { background:none; border:0; font-size:1.1rem; cursor:pointer; }
+
+/* Seções */
+.section { padding: 3rem 0; }
+.section.alt { background: var(--card); border-top: 1px solid rgba(0,0,0,0.04); }
+
+/* Grid de trabalhos */
+.grid-works { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:1rem; margin-top:1rem; }
+.work { padding:1rem; border-radius:8px; background:rgba(255,255,255,0.02); box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+.work img { width:100%; height:140px; object-fit:cover; border-radius:6px; }
+
+/* Formulário */
+.form-row { margin-bottom:1rem; display:flex; flex-direction:column; }
+label { margin-bottom:0.4rem; font-weight:600; color:var(--text); }
+input[type="text"], input[type="email"], textarea {
+  padding:0.6rem 0.7rem; border-radius:6px; border:1px solid #d1d5db; background:transparent; color:var(--text);
+}
+input:focus, textarea:focus { outline: 2px solid rgba(37,99,235,0.15); border-color:var(--accent); }
+.error { color:#dc2626; font-size:0.85rem; min-height:1.1rem; margin-top:0.3rem; }
+
+/* Ações do formulário */
+.form-actions { display:flex; gap:0.6rem; align-items:center; margin-top:0.5rem; }
+button { padding:0.6rem 1rem; border-radius:8px; border:0; cursor:pointer; background:var(--accent); color:white; }
+button.secondary { background:transparent; border:1px solid rgba(0,0,0,0.08); color:var(--text); }
+
+/* Modal */
+.modal { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.4); visibility:hidden; opacity:0; pointer-events:none; transition:opacity .2s; }
+.modal[aria-hidden="false"] { visibility: visible; opacity:1; pointer-events:auto; }
+.modal-content { background:var(--bg); padding:1.5rem; border-radius:10px; max-width:420px; width:90%; box-shadow:0 8px 30px rgba(0,0,0,0.2); }
+
+/* Footer */
+.site-footer { padding:1.2rem 0; text-align:center; font-size:0.9rem; color:var(--muted); border-top:1px solid rgba(0,0,0,0.04); }
+
+/* Responsividade */
+@media (max-width: 800px) {
+  .nav { position: absolute; top: var(--header-h); right:0; background:var(--bg); width:100%; max-width:320px; transform:translateX(110%); transition:transform .22s; box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .nav.open { transform: translateX(0); }
+  .nav ul { flex-direction: column; padding:1rem; gap:0.6rem; }
+  .hamburger { display:inline-block; }
+}
